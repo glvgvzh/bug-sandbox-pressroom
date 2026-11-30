@@ -112,7 +112,7 @@ export default function App() {
                 <p>{data.error}</p>
                 <button onClick={data.retry}>Повторить</button>
               </div>
-            ) : (
+            ) : visible.length > 0 ? (
               <div className="grid">
                 {visible.map((item) => (
                   <article key={item.id}>
@@ -135,6 +135,11 @@ export default function App() {
                     </footer>
                   </article>
                 ))}
+              </div>
+            ) : (
+              <div className="empty-search">
+                Материалы не найдены. Попробуйте изменить поисковый запрос или
+                фильтры.
               </div>
             )}
             <div className="pagination">

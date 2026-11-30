@@ -5,6 +5,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setup.ts'],
     restoreMocks: true,
+    unstubGlobals: true,
   },
   server: { strictPort: true },
 });
