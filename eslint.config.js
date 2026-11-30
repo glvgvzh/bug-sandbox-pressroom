@@ -1,7 +1,7 @@
-import js from '@eslint/js';
-import ts from 'typescript-eslint';
-import hooks from 'eslint-plugin-react-hooks';
-import globals from 'globals';
+import js from '@eslint/js'
+import ts from 'typescript-eslint'
+import hooks from 'eslint-plugin-react-hooks'
+import globals from 'globals'
 export default ts.config(
   { ignores: ['dist', 'node_modules', '.data'] },
   js.configs.recommended,
@@ -16,4 +16,4 @@ export default ts.config(
     },
   },
   { files: ['**/*.mjs', '*.js'], languageOptions: { globals: globals.node } },
-);
+)
