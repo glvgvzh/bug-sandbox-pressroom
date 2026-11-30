@@ -125,6 +125,10 @@ nav [aria-pressed='true'] {
   padding: 10px;
   color: #68786c;
 }
+.empty-search {
+  font-size: 14px;
+  color: #627167;
+}
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
