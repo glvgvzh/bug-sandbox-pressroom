@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { ArticleDetails } from './ArticleDetails';
-import { useArticles } from './useArticles';
-import type { Scenario } from './types';
+import { useState } from 'react'
+import { ArticleDetails } from './ArticleDetails'
+import { useArticles } from './useArticles'
+import type { Scenario } from './types'
 const scenarios: Scenario[] = [
   'normal',
   'slow',
@@ -13,19 +13,16 @@ const scenarios: Scenario[] = [
   'invalid-shape',
   'detail-error',
   'conflict',
-];
+]
 export default function App() {
-  const [screen, setScreen] = useState<'desk' | 'selection'>('desk');
-  const [q, setQ] = useState('');
-  const [section, setSection] = useState('');
-  const [page, setPage] = useState(1);
-  const [scenario, setScenario] = useState<Scenario>('normal');
-  const [selected, setSelected] = useState<string | null>(null);
-  const data = useArticles(q, section, page, scenario);
-  const visible =
-    screen === 'selection'
-      ? data.items.filter((item) => item.saved)
-      : data.items;
+  const [screen, setScreen] = useState<'desk' | 'selection'>('desk')
+  const [q, setQ] = useState('')
+  const [section, setSection] = useState('')
+  const [page, setPage] = useState(1)
+  const [scenario, setScenario] = useState<Scenario>('normal')
+  const [selected, setSelected] = useState<string | null>(null)
+  const data = useArticles(q, section, page, scenario)
+  const visible = screen === 'selection' ? data.items.filter((item) => item.saved) : data.items
   return (
     <>
       <header>
@@ -58,8 +55,8 @@ export default function App() {
           <button
             aria-pressed={screen === 'desk'}
             onClick={() => {
-              setScreen('desk');
-              setSelected(null);
+              setScreen('desk')
+              setSelected(null)
             }}
           >
             Все материалы
@@ -67,36 +64,25 @@ export default function App() {
           <button
             aria-pressed={screen === 'selection'}
             onClick={() => {
-              setScreen('selection');
-              setSelected(null);
+              setScreen('selection')
+              setSelected(null)
             }}
           >
             Подборка
           </button>
         </nav>
         {selected ? (
-          <ArticleDetails
-            id={selected}
-            scenario={scenario}
-            onClose={() => setSelected(null)}
-          />
+          <ArticleDetails id={selected} scenario={scenario} onClose={() => setSelected(null)} />
         ) : (
           <>
             <div className="filters">
               <label>
                 Поиск
-                <input
-                  placeholder="Название или автор"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                />
+                <input placeholder="Название или автор" value={q} onChange={(e) => setQ(e.target.value)} />
               </label>
               <label>
                 Рубрика
-                <select
-                  value={section}
-                  onChange={(e) => setSection(e.target.value)}
-                >
+                <select value={section} onChange={(e) => setSection(e.target.value)}>
                   <option value="">Все рубрики</option>
                   <option value="culture">Культура</option>
                   <option value="science">Наука</option>
@@ -117,14 +103,10 @@ export default function App() {
                 {visible.map((item) => (
                   <article key={item.id}>
                     <p className="eyebrow">
-                      {item.section} ·{' '}
-                      {item.status === 'ready' ? 'Готов' : 'Черновик'}
+                      {item.section} · {item.status === 'ready' ? 'Готов' : 'Черновик'}
                     </p>
                     <h2>
-                      <button
-                        className="title"
-                        onClick={() => setSelected(item.id)}
-                      >
+                      <button className="title" onClick={() => setSelected(item.id)}>
                         {item.title}
                       </button>
                     </h2>
@@ -138,8 +120,7 @@ export default function App() {
               </div>
             ) : (
               <div className="empty-search">
-                Материалы не найдены. Попробуйте изменить поисковый запрос или
-                фильтры.
+                Материалы не найдены. Попробуйте изменить поисковый запрос или фильтры.
               </div>
             )}
             <div className="pagination">
@@ -147,19 +128,14 @@ export default function App() {
                 Назад
               </button>
               <span>Страница {page}</span>
-              <button
-                disabled={page * 4 >= data.total}
-                onClick={() => setPage(page + 1)}
-              >
+              <button disabled={page * 4 >= data.total} onClick={() => setPage(page + 1)}>
                 Дальше
               </button>
             </div>
           </>
         )}
-        <aside>
-          Локальная редакция · данные сохраняются на этом компьютере
-        </aside>
+        <aside>Локальная редакция · данные сохраняются на этом компьютере</aside>
       </main>
     </>
-  );
+  )
 }
