@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { vi, test, expect } from 'vitest'
 import App from './App'
+
 const article = {
   id: '1',
   title: 'Тихая музыка',
@@ -77,4 +78,40 @@ test('пустое состояние при поиске отображаетс
     ).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: article.title })).toBeInTheDocument()
   })
+})
+
+test('обновление сохраняет поиск, рубрику и страницу', async () => {
+  const articles = Array.from({ length: 5 }, (_, i) => ({
+    ...article,
+    id: String(i + 1),
+    title: `${article.title} ${i + 1}`,
+  }))
+
+  const fetchMock = vi.fn(async (input: string) => ({
+    json: async () =>
+      input.includes('page=2')
+        ? { items: articles.slice(4), total: 5, page: 2, pageSize: 4 }
+        : { items: articles.slice(0, 4), total: 5, page: 1, pageSize: 4 },
+  }))
+
+  vi.stubGlobal('fetch', fetchMock)
+
+  render(<App />)
+
+  await screen.findByRole('button', { name: article.title + ' 1' })
+  const input = screen.getByPlaceholderText('Название или автор')
+  fireEvent.change(input, {
+    target: { value: 'музыка' },
+  })
+  fireEvent.change(screen.getByRole('combobox', { name: 'Рубрика' }), { target: { value: 'culture' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Дальше' }))
+  await screen.findByRole('button', { name: article.title + ' 5' })
+  const callsBefore = fetchMock.mock.calls.length
+  fireEvent.click(screen.getByRole('button', { name: 'Обновить' }))
+  expect(fetchMock).toHaveBeenCalledTimes(callsBefore + 1)
+  const lastUrl = fetchMock.mock.calls.at(-1)![0]
+  const params = new URL(lastUrl).searchParams
+  expect(params.get('q')).toBe('музыка')
+  expect(params.get('section')).toBe('culture')
+  expect(params.get('page')).toBe('2')
 })

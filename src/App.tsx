@@ -90,6 +90,11 @@ export default function App() {
                 </select>
               </label>
               <span>{data.total} материалов</span>
+              {screen === 'desk' && (
+                <button onClick={data.retry} disabled={data.loading}>
+                  Обновить
+                </button>
+              )}
             </div>
             {data.loading ? (
               <p role="status">Загружаем материалы…</p>
