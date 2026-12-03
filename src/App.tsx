@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArticleDetails } from './ArticleDetails'
+import ArticleResults from './ArticleResults'
 import { useArticles } from './useArticles'
 import type { Scenario } from './types'
 const scenarios: Scenario[] = [
@@ -23,6 +24,7 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null)
   const data = useArticles(q, section, page, scenario)
   const visible = screen === 'selection' ? data.items.filter((item) => item.saved) : data.items
+
   return (
     <>
       <header>
@@ -96,38 +98,7 @@ export default function App() {
                 </button>
               )}
             </div>
-            {data.loading ? (
-              <p role="status">Загружаем материалы…</p>
-            ) : data.error ? (
-              <div role="alert">
-                <p>{data.error}</p>
-                <button onClick={data.retry}>Повторить</button>
-              </div>
-            ) : visible.length > 0 ? (
-              <div className="grid">
-                {visible.map((item) => (
-                  <article key={item.id}>
-                    <p className="eyebrow">
-                      {item.section} · {item.status === 'ready' ? 'Готов' : 'Черновик'}
-                    </p>
-                    <h2>
-                      <button className="title" onClick={() => setSelected(item.id)}>
-                        {item.title}
-                      </button>
-                    </h2>
-                    <p>{item.excerpt}</p>
-                    <footer>
-                      <span>{item.author}</span>
-                      <span>{item.saved ? 'В подборке' : '—'}</span>
-                    </footer>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="empty-search">
-                Материалы не найдены. Попробуйте изменить поисковый запрос или фильтры.
-              </div>
-            )}
+            <ArticleResults visible={visible} data={data} setSelected={setSelected} />
             <div className="pagination">
               <button disabled={page === 1} onClick={() => setPage(page - 1)}>
                 Назад
